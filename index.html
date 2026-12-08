@@ -43,6 +43,7 @@ h3{font-size:17px;margin:0 0 6px;font-weight:800}
 .btn:focus-visible,.chip:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{appearance:none;border:1.5px solid var(--sand);background:var(--card);border-radius:999px;min-height:44px;padding:8px 14px;font-weight:700;font-size:15px;cursor:pointer}
+ol.circ{padding-left:20px;margin:6px 0 12px;line-height:1.5}
 .chip[aria-pressed=true]{background:var(--coffee);border-color:var(--coffee);color:var(--btnink)}
 .chip.sm{min-height:38px;padding:6px 11px;font-size:14px}
 label.f{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
@@ -257,8 +258,39 @@ const EX=RAW.map(r=>({id:r[0],n:r[1],m:r[2],sec:r[3]?r[3].split(' '):[],eq:r[4],
 const BY=Object.fromEntries(EX.map(e=>[e.id,e]));
 const CHAINS={push:['flex_incl','flexiones','flex_decl','flex_arq'],pull:['remo_inv','dom_neg','dominadas'],squat:['sent_bw','bulgara','pistol'],pike:['pike','pike_elev']};
 const MOB=[['Movilidad de cadera 90/90','Siéntate con ambas piernas a 90° y gira de un lado a otro.'],['Estiramiento del flexor de cadera','Rodilla atrás en el suelo, empuja la cadera adelante.'],['Rotaciones torácicas','A cuatro patas, mano en la nuca, abre el codo al techo.'],['Gato-camello','A cuatro patas, redondea y arquea la espalda despacio.'],['Sentadilla profunda mantenida','Baja al fondo y quédate respirando, talones al suelo.'],['Movilidad de tobillo en pared','Rodilla hacia la pared sin levantar el talón.'],['Estiramiento activo de isquios','Boca arriba, sube la pierna estirada y bájala despacio.'],['Círculos de hombro con palo','Pasa un palo o goma por delante y por detrás con brazos estirados.'],['Estiramiento de pecho en puerta','Antebrazo en el marco, gira el tronco hacia fuera.'],['Respiración diafragmática','Boca arriba, inspira 4 s llevando el aire al abdomen, espira 6 s.']];
-const CARDIO_MOD={bici:'Bici',carrera:'Carrera',remo:'Remo',eliptica:'Elíptica',comba:'Comba',circuito:'Circuito sin material'};
+const CARDIO_MOD={bici:'Bici',carrera:'Carrera',remo:'Remo',eliptica:'Elíptica',comba:'Comba',circuito:'Circuito HIIT'};
 const PRESETS={hiit:{n:'HIIT 30/30',w:30,r:30,k:10},noruego:{n:'4 × 4 min',w:240,r:180,k:4},tabata:{n:'Tabata 20/10',w:20,r:10,k:8},sprint:{n:'Sprints 15/45',w:15,r:45,k:8},largos:{n:'5 × 3 min',w:180,r:120,k:5}};
+// Ejercicios HIIT de peso corporal validados (Cui 2026, Delphi) y usados en ensayos (Archila 2021, Menz 2019, Bellissimo 2022/2025). hi=salto/impacto, w=requiere mancuernas o kettlebell
+const HIIT_EX=[
+ {n:'Burpees',c:'cardio',f:'jump',hi:1,d:'Baja a cuclillas, manos al suelo, pies atrás a plancha, vuelve y salta con los brazos arriba.'},
+ {n:'Jumping jacks',c:'cardio',f:'jump',hi:1,d:'Salta abriendo piernas y brazos por encima de la cabeza; salta cerrando.'},
+ {n:'Rodillas altas',c:'cardio',f:'run',hi:1,d:'Carrera en el sitio subiendo las rodillas a la altura de la cadera, brazos activos.'},
+ {n:'Talones al glúteo',c:'cardio',f:'run',hi:1,d:'Carrera en el sitio llevando los talones hacia el glúteo, rápido y ligero.'},
+ {n:'Saltos de patinador',c:'cardio',f:'lunge',hi:1,d:'Salta de lado a lado aterrizando sobre una pierna, la otra cruza por detrás.'},
+ {n:'Burpee sin salto',c:'cardio',f:'hpush',hi:0,d:'Manos al suelo, lleva los pies atrás de uno en uno a plancha, vuelve y ponte de pie.'},
+ {n:'Step jacks',c:'cardio',f:'jump',hi:0,d:'Como un jumping jack pero sacando un pie cada vez al lado, sin saltar.'},
+ {n:'Marcha rápida con rodillas altas',c:'cardio',f:'run',hi:0,d:'Marcha en el sitio a ritmo alto subiendo las rodillas, sin fase de vuelo.'},
+ {n:'Patinador sin salto',c:'cardio',f:'lunge',hi:0,d:'Paso largo en diagonal hacia atrás, alternando lados, rápido y controlado.'},
+ {n:'Sentadilla con salto',c:'pierna',f:'jump',hi:1,d:'Sentadilla hasta muslos paralelos y salta explosivo; aterriza suave y encadena.'},
+ {n:'Zancadas con salto',c:'pierna',f:'lunge',hi:1,d:'Desde zancada, salta y cambia de pierna en el aire; aterriza con la rodilla estable.'},
+ {n:'Sentadilla rápida',c:'pierna',f:'squat',hi:0,d:'Sentadillas a ritmo alto con buena técnica: pecho arriba, rodillas en línea con los pies.'},
+ {n:'Zancadas alternas',c:'pierna',f:'lunge',hi:0,d:'Zancada atrás alternando piernas, rodilla trasera casi al suelo.'},
+ {n:'Sentadilla sumo con pulso',c:'pierna',f:'squat',hi:0,d:'Piernas abiertas, baja y haz pequeños rebotes abajo sin subir del todo.'},
+ {n:'Thruster con mancuernas',c:'pierna',f:'vpush',hi:0,w:1,d:'Sentadilla con mancuernas en los hombros y, al subir, empújalas por encima de la cabeza.'},
+ {n:'Swing con kettlebell o mancuerna',c:'pierna',f:'hinge',hi:0,w:1,d:'Bisagra de cadera y empuje explosivo para llevar el peso a la altura del pecho.'},
+ {n:'Escaladores',c:'tronco',f:'core',hi:0,d:'En plancha, lleva las rodillas al pecho alternando rápido, cadera baja.'},
+ {n:'Flexiones',c:'tronco',f:'hpush',hi:0,d:'Cuerpo recto, baja el pecho cerca del suelo y empuja. Con rodillas apoyadas si hace falta.'},
+ {n:'Plancha con toque de hombro',c:'tronco',f:'core',hi:0,d:'En plancha alta, toca el hombro contrario alternando sin girar la cadera.'},
+ {n:'Gateo de oso',c:'tronco',f:'core',hi:0,d:'A cuatro patas con rodillas a un palmo del suelo, avanza y retrocede pasos cortos.'},
+ {n:'Plancha con salto (plank jacks)',c:'tronco',f:'core',hi:1,d:'En plancha, abre y cierra los pies saltando, sin que la cadera suba.'},
+ {n:'Remo renegado con mancuernas',c:'tronco',f:'hpull',hi:0,w:1,d:'En plancha sobre mancuernas, rema una y luego la otra sin girar el tronco.'}];
+function rngOf(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function lowImpact(c){return c.low===undefined?S.profile.level==='principiante':!!c.low}
+function buildCircuit(c,equip,seed){const r=rngOf(seed),pesas=(EQ[equip]||EQ.peso).t.includes('db'),low=lowImpact(c);
+ const ok=e=>(!e.w||pesas)&&(!low||!e.hi);const per=Math.max(1,Math.ceil(+c.w/60)),n=c.k*per,cats=['cardio','pierna','tronco'],bags={};
+ const take=cat=>{if(!bags[cat]||!bags[cat].length){bags[cat]=HIIT_EX.filter(e=>e.c===cat&&ok(e)).sort(()=>r()-.5)}return bags[cat].pop()};
+ const seq=[];for(let i=0;i<n;i++){const e=take(cats[i%3]);seq.push({n:e.n,f:e.f,d:e.d})}c.seq=seq;c.per=per;c.seed=seed;return c}
+function circNow(c,T){if(!c.seq)return null;const seg=+c.w/c.per;if(T.phase==='work'){const k=Math.min(c.per-1,Math.floor((+c.w-T.left)/seg));return{now:c.seq[(T.round-1)*c.per+k],idx:(T.round-1)*c.per+k}}const nx=T.phase==='warm'?0:T.phase==='rest'?T.round*c.per:-1;return nx>=0&&nx<c.seq.length?{next:c.seq[nx],idx:nx}:null}
 
 /* ---------- figuras (imágenes de los ejercicios) ---------- */
 const FIG={
@@ -327,7 +359,7 @@ function hiitNote(c){const w=+c.w,work=c.k*w/60;if(w>=120&&work>=15)return'Inter
 function generate(o){ // o:{type,muscles,minutes,equip,date,checkin,planned}
  const date=o.date||today(),tags=EQ[o.equip].t,ctx=ctxFor(date),lvl=S.profile.level,notes=[];const seed=seedOf(date+o.type+o.muscles.join());
  const sess={id:uid(),date,type:o.type,equip:o.equip,minutes:o.minutes,muscles:o.muscles.slice(),title:o.title||(TYPES[o.type]+' · '+(o.muscles.length>4?'Cuerpo completo':o.muscles.map(m=>MUS[m]).join(', '))),items:[],notes,deload:isDeload(date)};
- if(o.type==='cardio'){sess.cardio=structuredClone(S.cardioSetup);sess.title='Cardio · '+CARDIO_MOD[sess.cardio.mod]+(sess.cardio.mode==='intervalos'?' · intervalos':' · continuo');if(ctx.preComp){notes.push('Mañana compites: mejor cardio continuo suave. El HIIT eleva el daño muscular hasta 24 h (Leite 2023).');if(sess.cardio.mode==='intervalos'){sess.cardio.mode='continuo';sess.cardio.min=Math.min(sess.cardio.min,25);sess.title='Cardio · '+CARDIO_MOD[sess.cardio.mod]+' · continuo suave'}}else if(sess.cardio.mode==='intervalos'&&ctx.comp)notes.push('Hoy compites: el partido ya es tu sesión intensa.');return sess}
+ if(o.type==='cardio'){sess.cardio=structuredClone(S.cardioSetup);sess.title='Cardio · '+CARDIO_MOD[sess.cardio.mod]+(sess.cardio.mode==='intervalos'?' · intervalos':' · continuo');if(ctx.preComp){notes.push('Mañana compites: mejor cardio continuo suave. El HIIT eleva el daño muscular hasta 24 h (Leite 2023).');if(sess.cardio.mode==='intervalos'){sess.cardio.mode='continuo';sess.cardio.min=Math.min(sess.cardio.min,25);sess.title='Cardio · '+CARDIO_MOD[sess.cardio.mod]+' · continuo suave'}}else if(sess.cardio.mode==='intervalos'&&ctx.comp)notes.push('Hoy compites: el partido ya es tu sesión intensa.');if(sess.cardio.mod==='circuito'&&sess.cardio.mode==='intervalos'){buildCircuit(sess.cardio,o.equip,(Math.random()*1e9)|0);notes.push('Circuito de cuerpo completo: alterna cardio, piernas y tronco. Ve a tope en cada intervalo con buena técnica; el HIIT con ejercicios de peso corporal mejora el VO2máx tanto como correr (Menz 2019; Scoubeau 2022).')}return sess}
  if(o.type==='movilidad'){const n=Math.max(4,Math.min(MOB.length,Math.floor(o.minutes*60/75)));sess.mob=MOB.slice(0,n).map(m=>({n:m[0],d:m[1],s:60,done:false}));sess.title='Movilidad y recuperación';return sess}
  let muscles=o.muscles.slice();
  if(ctx.preComp){const before=muscles.length;muscles=muscles.filter(m=>!LOWER.includes(m));if(muscles.length<before)notes.push('Mañana compites: sin pierna pesada ni saltos hoy.');if(!muscles.length)muscles=['core','hombros','espalda']}
@@ -407,6 +439,7 @@ function vTrain(){const p=S.profile,t=today(),tp=todaysPlanned(),ctx=ctxFor(t);l
  else if(!S.active&&p.name)h+=`<div class="card hero"><h3>Hoy toca descanso</h3><p class="small">${ctx.comp?'Día de competición: ¡suerte!':'Puedes hacer movilidad o crear una sesión libre abajo.'}</p></div>`;
  const b=S.setup;h+=`<h2>Crear una sesión</h2><div class="card"><label class="f">Tipo de entrenamiento</label><div class="chips">${chips(Object.entries(TYPES),[b.type],'data-type')}</div>`;
  if(b.type==='cardio'){const c=S.cardioSetup;h+=`<label class="f">Modalidad</label><div class="chips">${chips(Object.entries(CARDIO_MOD),[c.mod],'data-cmod','sm')}</div><label class="f">Formato</label><div class="seg"><button data-cmode="intervalos" aria-pressed="${c.mode==='intervalos'}">Intervalos</button><button data-cmode="continuo" aria-pressed="${c.mode==='continuo'}">Continuo</button></div>`;
+  if(c.mod==='circuito'&&c.mode==='intervalos')h+=`<label class="f" for="eqSel">Material disponible</label><select id="eqSel">${Object.entries(EQ).map(([k,v])=>`<option value="${k}" ${b.equip===k?'selected':''}>${v.n}</option>`).join('')}</select><label class="f">Impacto</label><div class="seg"><button data-clow="0" aria-pressed="${!lowImpact(c)}">Con saltos</button><button data-clow="1" aria-pressed="${lowImpact(c)}">Bajo impacto</button></div><p class="small muted">La app elige los ejercicios y los alterna: cardio, piernas y tronco. Si el intervalo dura más de 1 min, cambia de ejercicio cada minuto.</p>`;
   if(c.mode==='intervalos')h+=`<label class="f">Plantilla</label><div class="chips">${chips(Object.entries(PRESETS).map(([k,v])=>[k,v.n]),[c.preset],'data-preset','sm')}</div><div class="grid2" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div><label class="f" for="cw">Trabajo (s)</label><input type="number" id="cw" inputmode="numeric" value="${c.w}"></div><div><label class="f" for="cr">Descanso (s)</label><input type="number" id="cr" inputmode="numeric" value="${c.r}"></div><div><label class="f" for="ck">Rondas</label><input type="number" id="ck" inputmode="numeric" value="${c.k}"></div></div><p class="small muted">Total ${mmss(c.k*(+c.w+ +c.r))} min más 5 min de calentamiento · ${mmss(c.k*c.w)} min de trabajo intenso.</p><div class="note">${hiitNote(c)}</div>`;
   else h+=`<label class="f" for="cmin">Minutos: <b id="cminv">${c.min}</b></label><input type="range" id="cmin" min="10" max="90" step="5" value="${c.min}">`}
  else if(b.type!=='movilidad'){h+=`<label class="f">Grupos musculares</label><div class="chips" style="margin-bottom:8px">${chips([['sup','Tren superior'],['inf','Tren inferior'],['all','Cuerpo completo']],[],'data-quick','sm')}</div><div class="chips">${chips(Object.entries(MUS),b.muscles,'data-mus','sm')}</div><label class="f" for="eqSel">Material disponible</label><select id="eqSel">${Object.entries(EQ).map(([k,v])=>`<option value="${k}" ${b.equip===k?'selected':''}>${v.n}</option>`).join('')}</select>`}
@@ -468,7 +501,7 @@ function checkinSheet(next){openSheet(`<div class="topbar"><button class="btn sm
 function previewSheet(){const s=draft;let h=`<div class="topbar"><button class="btn small alt" data-act="close">‹ Volver</button><div class="t">Tu sesión</div><span style="width:70px"></span></div><h1 style="font-size:26px">${esc(s.title)}</h1><p class="sub">${s.type==='cardio'||s.type==='movilidad'?'':'Unos '+s.est+' min · '+EQ[s.equip].n}</p>${s.notes.map(n=>`<div class="note">${esc(n)}</div>`).join('')}`;
  if(s.items.length)h+=`<div class="note">Calentamiento: 5 min suaves y 1–2 series de aproximación en el primer ejercicio.</div><div class="card">${s.items.map((it,i)=>exRow(it,i,true)).join('')}</div>`;
  if(s.mob)h+=`<div class="card">${s.mob.map(m=>`<div class="ex"><div class="pic">${fig('mob')}</div><div class="meta"><div class="name">${esc(m.n)}</div><div class="small muted">${esc(m.d)} · 60 s</div></div></div>`).join('')}</div>`;
- if(s.cardio){const c=s.cardio;h+=`<div class="card"><div class="bigpic" style="height:130px">${fig('run')}</div><p>${c.mode==='intervalos'?`${c.k} rondas de ${c.w} s fuerte y ${c.r} s suave (${mmss(c.k*(+c.w+ +c.r))} min) más 5 min de calentamiento.`:`${c.min} minutos a ritmo moderado: puedes hablar con frases cortas.`}</p><p class="small muted">Meta de salud: 150–300 min moderados o 75–150 min intensos a la semana (OMS 2020).</p></div>`}
+ if(s.cardio){const c=s.cardio;h+=`<div class="card"><div class="bigpic" style="height:130px">${fig('run')}</div><p>${c.mode==='intervalos'?`${c.k} rondas de ${c.w} s fuerte y ${c.r} s suave (${mmss(c.k*(+c.w+ +c.r))} min) más 5 min de calentamiento.`:`${c.min} minutos a ritmo moderado: puedes hablar con frases cortas.`}</p>${c.seq?`<h2 style="font-size:18px;margin-top:12px">Tu circuito</h2><ol class="circ">${Array.from({length:c.k},(_,i)=>`<li><b>Ronda ${i+1}:</b> ${c.seq.slice(i*c.per,(i+1)*c.per).map(e=>esc(e.n)).join(' → ')}</li>`).join('')}</ol><button class="btn alt small" data-act="regenCirc">Otro circuito</button>`:''}<p class="small muted">Meta de salud: 150–300 min moderados o 75–150 min intensos a la semana (OMS 2020).</p></div>`}
  if(!s.items.length&&!s.mob&&!s.cardio)h+=`<p>No encontré ejercicios con ese material. Prueba con otro material o más músculos.</p>`;
  h+=`<button class="btn big" data-act="start" ${!s.items.length&&!s.mob&&!s.cardio?'disabled':''}>Empezar</button>`;openSheet(h)}
 function swap(i){const it=draft.items[i],e=BY[it.id],tags=EQ[draft.equip].t;const alts=EX.filter(x=>x.m===e.m&&tags.includes(x.eq)&&x.id!==e.id&&!draft.items.some(y=>y.id===x.id)&&(x.k===2)===(e.k===2));if(!alts.length){toast('No hay alternativas con este material.');return}
@@ -500,9 +533,10 @@ function cardioSheet(){const s=S.active,c=s.cardio;tState=tState||{run:false,pha
  const lab={warm:'Calentamiento',work:'¡Fuerte!',rest:'Suave',main:'Ritmo moderado',end:'¡Hecho!'}[T.phase];
  openSheet(`<div class="topbar"><button class="btn small alt" data-act="close">‹ Salir</button><div class="t">${esc(s.title)}</div><button class="btn small" data-act="finish">Terminar</button></div>
  <div class="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="var(--beige)" stroke-width="8"/><circle cx="50" cy="50" r="44" fill="none" stroke="${T.phase==='work'?'var(--warn)':'var(--coffee)'}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${276.5*frac} 276.5"/></svg><div class="lab"><span class="small muted">${lab}</span><b id="tBig">${mmss(c.mode==='continuo'&&T.phase==='main'?T.el:T.left)}</b><span class="small muted">${c.mode==='intervalos'&&T.round?'Ronda '+T.round+' de '+c.k:c.mode==='continuo'&&T.phase==='main'?'objetivo '+c.min+' min':''}</span></div></div>
+ ${(()=>{const x=circNow(c,T);if(!x)return'';const e=x.now||x.next;return`<div class="card" style="display:flex;gap:12px;align-items:center"><div class="bigpic" style="width:90px;height:90px;flex:none">${fig(e.f)}</div><div><span class="small muted">${x.now?'Ahora':'Siguiente'} · ${x.idx+1}/${c.seq.length}</span><h2 style="font-size:20px;margin:2px 0">${esc(e.n)}</h2><p class="small" style="margin:0">${esc(e.d)}</p></div></div>`})()}
  <div class="row"><button class="btn big grow" data-act="tToggle">${T.run?'Pausa':T.phase==='end'?'Guardar':'Empezar'}</button></div><div style="height:8px"></div><button class="btn ghost big" data-act="tSkip">Saltar fase</button>
  <p class="small muted" style="text-align:center">Pitido y vibración al cambiar de fase (si tu móvil lo permite). Mantén la pantalla encendida.</p>`)}
-function tStep(){const c=S.active.cardio,T=tState;if(T.phase==='main'){T.el++;if(T.el===c.min*60)beep(990,.4);return}T.left--;if(T.left>0){if(T.left<=3)beep(660,.08);return}
+function tStep(){const c=S.active.cardio,T=tState;if(T.phase==='main'){T.el++;if(T.el===c.min*60)beep(990,.4);return}T.left--;if(T.left>0){if(T.left<=3)beep(660,.08);else if(T.phase==='work'&&c.seq&&c.per>1&&(+c.w-T.left)%Math.round(+c.w/c.per)===0)beep(880,.25);return}
  if(T.phase==='warm'){if(c.mode==='continuo'){T.phase='main';T.el=0}else{T.phase='work';T.round=1;T.left=+c.w}beep(990,.3)}else if(T.phase==='work'){if(T.round>=c.k){T.phase='end';T.run=false;stopTimer();beep(1200,.5)}else{T.phase='rest';T.left=+c.r;beep(520,.3)}}else if(T.phase==='rest'){T.phase='work';T.round++;T.left=+c.w;beep(990,.3)}}
 function mobSheet(){const s=S.active;tState=tState||{i:0,left:60,run:false};const T=tState,m=s.mob[T.i];
  openSheet(`<div class="topbar"><button class="btn small alt" data-act="close">‹ Salir</button><div class="t">${T.i+1}/${s.mob.length}</div><button class="btn small" data-act="finish">Terminar</button></div><div class="bigpic">${fig('mob')}</div><h1 style="font-size:26px">${esc(m.n)}</h1><p>${esc(m.d)}</p><div class="ring" style="width:180px;height:180px"><div class="lab"><b id="tBig">${mmss(T.left)}</b></div></div><button class="btn big" data-act="mToggle">${T.run?'Pausa':'Empezar'}</button><div style="height:8px"></div><button class="btn ghost big" data-act="mNext">${T.i<s.mob.length-1?'Siguiente':'Terminar'}</button>`)}
@@ -533,6 +567,7 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('button,a');if(
  if(d.quick){S.setup.muscles=d.quick==='sup'?UPPER.slice():d.quick==='inf'?LOWER.slice():['cuadriceps','isquios','gluteos','pecho','espalda','hombros','core'];save();render();return}
  if(d.cmod){S.cardioSetup.mod=d.cmod;save();render();return}
  if(d.cmode){S.cardioSetup.mode=d.cmode;save();render();return}
+ if(d.clow!==undefined){S.cardioSetup.low=d.clow==='1';save();render();return}
  if(d.preset){const p=PRESETS[d.preset];Object.assign(S.cardioSetup,{preset:d.preset,w:p.w,r:p.r,k:p.k});save();render();return}
  if(d.pref!==undefined||d.sday!==undefined||d.cday!==undefined){const key=d.pref!==undefined?'prefDays':d.sday!==undefined?'sportDays':'compDays',v=+(d.pref??d.sday??d.cday),a=S.profile[key],i=a.indexOf(v);i<0?a.push(v):a.splice(i,1);save();render();return}
  if(d.rmatch){S.profile.matches=S.profile.matches.filter(m=>m!==d.rmatch);save();render();return}
@@ -558,6 +593,7 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('button,a');if(
  if(a==='back'){if(infoFrom==='run'&&S.active)runSheet();else if(infoFrom==='preview'&&draft)previewSheet();else libSheet();return}
  if(a==='close'){closeSheet();render();return}
  if(a==='start'){startSession();return}
+ if(a==='regenCirc'){if(draft&&draft.cardio){buildCircuit(draft.cardio,draft.equip,(Math.random()*1e9)|0);previewSheet()}return}
  if(a==='resume'){tState=null;runSheet();return}
  if(a==='resumeRun'){runSheet();return}
  if(a==='nextEx'){const s=S.active;stopRest();if(s.cur<s.items.length-1){s.cur++;save(false);runSheet()}else finishSheet();return}
